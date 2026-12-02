@@ -1,5 +1,6 @@
 #include "init.h"
 
+<<<<<<< HEAD
 // Перевод общего пина PB3 в режим входа с pull-up (работа как кнопка 1)
 static void shared_as_input(void) {
     CLEAR_BIT(GPIOB->MODER, GPIO_MODER_MODE3);      // 00 = вход 
@@ -12,24 +13,53 @@ static void shared_as_output(void) {
     CLEAR_BIT(GPIOB->MODER, GPIO_MODER_MODE3);
     SET_BIT(GPIOB->MODER, GPIO_MODER_MODE3_0);      // 01 = выход 
     CLEAR_BIT(GPIOB->PUPDR, GPIO_PUPDR_PUPD3_0);    //подтяжка не нужна 
+=======
+/* Перевод общего пина PB3 в режим входа с pull-up (работа как кнопка 1) */
+static void shared_as_input(void) {
+    CLEAR_BIT(GPIOB->MODER, GPIO_MODER_MODE3);      /* 00 = вход */
+    SET_BIT(GPIOB->PUPDR, GPIO_PUPDR_PUPD3_0);      /* 01 = pull-up */
+    CLEAR_BIT(GPIOB->PUPDR, GPIO_PUPDR_PUPD3_1);
+}
+
+/* Перевод общего пина PB3 в режим выхода push-pull (работа как светодиод 1) */
+static void shared_as_output(void) {
+    CLEAR_BIT(GPIOB->MODER, GPIO_MODER_MODE3);
+    SET_BIT(GPIOB->MODER, GPIO_MODER_MODE3_0);      /* 01 = выход */
+    CLEAR_BIT(GPIOB->PUPDR, GPIO_PUPDR_PUPD3_0);    /* подтяжка не нужна */
+>>>>>>> f7bc843797fd0f0f934cc25fffcac381c578e3d2
     CLEAR_BIT(GPIOB->PUPDR, GPIO_PUPDR_PUPD3_1);
 }
 
 void GPIO_Ini(void) {
+<<<<<<< HEAD
     // Тактирование портов A и B 
     SET_BIT(RCC->AHB1ENR, RCC_AHB1ENR_GPIOAEN | RCC_AHB1ENR_GPIOBEN);
 
     // LED2 (PA5), LED3 (PA6), LED4 (PA7) — выходы
+=======
+    /* Тактирование портов A и B */
+    SET_BIT(RCC->AHB1ENR, RCC_AHB1ENR_GPIOAEN | RCC_AHB1ENR_GPIOBEN);
+
+    /* LED2 (PA5), LED3 (PA6), LED4 (PA7) — выходы, push-pull и low speed из reset state */
+>>>>>>> f7bc843797fd0f0f934cc25fffcac381c578e3d2
     SET_BIT(GPIOA->MODER, GPIO_MODER_MODE5_0);
     SET_BIT(GPIOA->MODER, GPIO_MODER_MODE6_0);
     SET_BIT(GPIOA->MODER, GPIO_MODER_MODE7_0);
 
+<<<<<<< HEAD
     // BTN2 (PB4) — вход с pull-up 
+=======
+    /* BTN2 (PB4) — вход с pull-up */
+>>>>>>> f7bc843797fd0f0f934cc25fffcac381c578e3d2
     CLEAR_BIT(GPIOB->MODER, GPIO_MODER_MODE4);
     SET_BIT(GPIOB->PUPDR, GPIO_PUPDR_PUPD4_0);
     CLEAR_BIT(GPIOB->PUPDR, GPIO_PUPDR_PUPD4_1);
 
+<<<<<<< HEAD
     // PB3 на старте — кнопка 1 (вход с pull-up), светодиод 1 погашен 
+=======
+    /* PB3 на старте — кнопка 1 (вход с pull-up), светодиод 1 погашен */
+>>>>>>> f7bc843797fd0f0f934cc25fffcac381c578e3d2
     shared_as_input();
 }
 
@@ -57,11 +87,19 @@ void led_off(uint8_t num) {
 
 uint8_t btn_pressed(uint8_t num) {
     if (num == 1) {
+<<<<<<< HEAD
         // Пока PB3 настроен на выход, кнопка 1 физически недоступна 
         if (READ_BIT(GPIOB->MODER, GPIO_MODER_MODE3) != 0u) {
             return 0u;
         }
         // Нажатие прижимает пин к земле: активный уровень 0 
+=======
+        /* Пока PB3 настроен на выход, кнопка 1 физически недоступна */
+        if (READ_BIT(GPIOB->MODER, GPIO_MODER_MODE3) != 0u) {
+            return 0u;
+        }
+        /* Нажатие прижимает пин к земле: активный уровень 0 */
+>>>>>>> f7bc843797fd0f0f934cc25fffcac381c578e3d2
         return (READ_BIT(GPIOB->IDR, GPIO_IDR_ID3) == 0) ? 1 : 0;
     }
     if (num == 2) {
@@ -72,7 +110,11 @@ uint8_t btn_pressed(uint8_t num) {
 
 void delay_ms(uint32_t ms) {
     while (ms--) {
+<<<<<<< HEAD
         uint32_t tick = 4000;   // ~1 мс на 16 МГц (HSI) 
+=======
+        uint32_t tick = 4000;   /* ~1 мс на 16 МГц (HSI) */
+>>>>>>> f7bc843797fd0f0f934cc25fffcac381c578e3d2
         while (tick--) { }
     }
 }
