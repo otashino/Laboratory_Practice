@@ -38,7 +38,7 @@ int main(void) {
 
     GPIO_Ini();
 
-    while (1) {
+        while (1) {
         // Кнопка 2: каждое 5-е нажатие переключает режим порта PB3 
         if (press_event(2, &held2)) {
             press_cnt++;
